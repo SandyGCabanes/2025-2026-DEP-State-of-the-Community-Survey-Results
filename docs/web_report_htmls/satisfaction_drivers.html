@@ -620,7 +620,7 @@ table.driver-table tr:hover td { background: var(--cream-dark); }
 <!-- Solution -->
 <h2>  Solution: multi-model SHAP attribution</h2>
 
-<p>This analysis trained five models on the same dataset and applied SHAP (SHapley Additive exPlanations) to each. SHAP assigns every feature a contribution score for each prediction, i.e., how much did this variable move the satisfaction score, on average, across all respondents? This is the same principle as individual-level attribution in Market Research using SAS, now made computationally accessible through Python.</p>
+<p>This analysis trained five models on the same dataset and applied SHAP (SHapley Additive exPlanations) to each. SHAP assigns every feature a contribution score for each prediction, i.e., how much did this variable move the satisfaction score, on average, across all respondents? This is the same Shapley-value principle used in regression-based attribution (e.g., Shapley Value Regression in marketing research, implemented in SAS via user macros), now extended to individual-level, model-agnostic explanations through the SHAP framework in Python.</p>
 
 <p>A driver that shows high SHAP importance in a Random Forest <em>and</em> in a Lasso regression is a genuine driver. One that only appears in a linear model but not in the tree-based model is telling us something about the <em>nature</em> of the relationship (linear vs. non-linear)  not just its existence. LightGBM was run separately as a validation step on the top 20 features, confirming whether the driver ranking holds under a gradient boosting method with a completely different training mechanic.</p>
 
